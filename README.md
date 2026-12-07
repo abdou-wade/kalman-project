@@ -25,10 +25,11 @@ On the capstone profile (faulty GPS, GPS-denied area, gyro bias −3.1°/s, unkn
 
 That's a **>99% reduction in position error**. The bonus profile 0 (lidar returns with **no landmark IDs**) gives the same numbers. The course baseline gets ~150 m there.
 
-![Results](docs/results.png)
+![Trajectory](docs/trajectory.png)
 
-- **Top:** position error over the 500 s run (log scale). My filters stay under ~1 m, including inside the GPS-denied zones.
-- **Bottom:** the gyro bias estimate starts at 0 and converges to the true −3.1°/s in about 10 s. Nobody gives the filter that value.
+- The estimate stays on the true path, including through the GPS-denied zone.
+- All 187 faulty GPS readings (reported at (0, 0)) are rejected by the NIS gate.
+- Zoom: the GPS scatters about 3 m, and the estimate stays on the path.
 
 
 ---
