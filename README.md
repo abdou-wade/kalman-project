@@ -18,18 +18,35 @@ On the capstone profile (faulty GPS, GPS-denied area, gyro bias −3.1°/s, unkn
 
 | Filter | X RMSE | Y RMSE | Heading RMSE |
 |---|---|---|---|
-| Course reference EKF | ≈ 61 m | ≈ 70 m | ≈ 97° |
-| Course reference UKF | 62.6 m | 70.8 m | 96.8° |
+|  reference EKF | ≈ 61 m | ≈ 70 m | ≈ 97° |
+|  reference UKF | 62.6 m | 70.8 m | 96.8° |
 | **My EKF** | **0.22 m** | **0.43 m** | **0.29°** |
 | **My UKF** | **0.23 m** | **0.40 m** | **0.27°** |
 
-That's a **>99% reduction in position error**. The bonus profile 0 (lidar returns with **no landmark IDs**) gives the same numbers. The course baseline gets ~150 m there.
+Compared with the  reference filter, position error drops from tens of meters to under half a meter. The gap is large mainly because the reference filter doesn't handle faulty GPS, an unknown start or gyro bias, which is exactly what this project adds. Profile 0 (lidar returns without landmark IDs) gives the same results.
 
 ![Trajectory](docs/trajectory.png)
 
 - The estimate stays on the true path, including through the GPS-denied zone.
 - All 187 faulty GPS readings (reported at (0, 0)) are rejected by the NIS gate.
 - Zoom: the GPS scatters about 3 m, and the estimate stays on the path.
+
+### All 10 profiles (X / Y RMSE in m, heading RMSE in deg)
+
+| Profile | Sensors / scenario | My EKF | My UKF |
+|---|---|---|---|
+| 1 | GPS + gyro, constant velocity | 2.74 / 3.00, 5.44° | 2.72 / 2.99, 5.39° |
+| 2 | GPS + gyro, non-zero start | 2.77 / 3.11, 5.44° | 2.77 / 3.13, 5.31° |
+| 3 | GPS + gyro, constant speed | 1.57 / 2.24, 5.60° | 1.53 / 2.22, 5.54° |
+| 4 | GPS + gyro, variable speed | 1.84 / 2.50, 6.32° | 1.80 / 2.48, 6.10° |
+| 5 | + lidar | 0.32 / 0.32, 0.11° | 0.32 / 0.32, 0.11° |
+| 6 | + lidar | 0.39 / 0.43, 0.84° | 0.38 / 0.44, 0.82° |
+| 7 | + lidar | 0.17 / 0.24, 0.11° | 0.17 / 0.24, 0.11° |
+| 8 | + lidar | 0.18 / 0.28, 0.11° | 0.18 / 0.28, 0.11° |
+| **9** | **Main project scenario** | **0.22 / 0.43, 0.29°** | **0.23 / 0.40, 0.27°** |
+| **0** | **Main scenario, no lidar IDs** | **0.22 / 0.43, 0.29°** | **0.23 / 0.40, 0.27°** |
+
+The EKF runs **2–3× faster** than the UKF (profile 9: 66 ms vs 151 ms for the full run) with the same accuracy.
 
 
 ---
